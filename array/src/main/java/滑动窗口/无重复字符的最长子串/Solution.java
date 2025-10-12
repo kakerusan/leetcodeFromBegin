@@ -1,5 +1,7 @@
 package 滑动窗口.无重复字符的最长子串;
 
+import java.util.Arrays;
+
 public class Solution {
 
     public int lengthOfLongestSubstring(String s) {
@@ -11,9 +13,7 @@ public class Solution {
 
         // 当做哈希表使用。key：字符的 ASCII 值，value：最新下标，-1 表示当前字符在遍历的时候还未出现过
         int[] window = new int[128];
-        for (int i = 0; i < 128; i++) {
-            window[i] = -1;
-        }
+        Arrays.fill(window, -1);
 
         char[] charArray = s.toCharArray();
         int res = 1;
